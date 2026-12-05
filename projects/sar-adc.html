@@ -11,6 +11,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.7.0/wavedrom.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.7.0/skins/default.min.js"></script>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
   :root{
     --bg:#f4f4f5;
     --panel:#ffffff;
@@ -229,6 +231,24 @@
   @media (max-width:560px){
     .spec-table td.note{display:none;}
   }
+
+/* Vercel tokens (shared with index.html) */
+body{-webkit-font-smoothing:antialiased}
+h1{font-weight:600;letter-spacing:-.04em}
+h2,h3{letter-spacing:-.02em}
+a:focus-visible{outline:2px solid #0070f3;outline-offset:3px}
+.topnav a{font-family:'Geist Mono','Noto Sans KR',monospace}
+.topnav a:hover{color:#171717}
+.section-head{text-transform:none;letter-spacing:0;font-size:.8rem;color:#8f8f8f}
+.section-head::before{content:'// ';color:#a1a1a1;white-space:pre}
+.section-head::after{display:none}
+footer a:hover{color:#171717}
+:root{--bg:#fafafa;--panel:#fff;--panel-raised:#fafafa;--border:#ebebeb;--border-soft:#f2f2f2;--text:#171717;--text-dim:#4d4d4d;--muted:#8f8f8f;--analog:#0070f3;--analog-soft:#f0f7ff;
+--font-body:'Geist','Noto Sans KR',system-ui,sans-serif;--font-mono:'Geist Mono','Noto Sans KR',SFMono-Regular,monospace}
+.doc-kicker{text-transform:none;letter-spacing:.02em}
+.diagram-panel,.cal-card,.spec-strip,.result-table,.spec-table,.hero-visual{border-color:transparent!important;box-shadow:0 0 0 1px rgba(0,0,0,.08);border-radius:12px}
+.badge{border-radius:100px}
+@media(max-width:560px){.spec-table{display:block;max-width:100%;overflow-x:auto}}
 </style>
 </head>
 <body>
