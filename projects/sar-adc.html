@@ -11,6 +11,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.7.0/wavedrom.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.7.0/skins/default.min.js"></script>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
   :root{
     --bg:#f4f4f5;
     --panel:#ffffff;
@@ -229,6 +231,33 @@
   @media (max-width:560px){
     .spec-table td.note{display:none;}
   }
+
+/* Vercel tokens (shared with index.html) */
+body{-webkit-font-smoothing:antialiased}
+h1{font-weight:600;letter-spacing:-.04em}
+h2,h3{letter-spacing:-.02em}
+a:focus-visible{outline:2px solid #0070f3;outline-offset:3px}
+.topnav a{font-family:'Geist Mono','Noto Sans KR',monospace}
+.topnav a:hover{color:#171717}
+.section-head{text-transform:none;letter-spacing:0;font-size:.8rem;color:#8f8f8f}
+.section-head::before{content:'// ';color:#a1a1a1;white-space:pre}
+.section-head::after{display:none}
+footer a:hover{color:#171717}
+:root{--bg:#fafafa;--panel:#fff;--panel-raised:#fafafa;--border:#ebebeb;--border-soft:#f2f2f2;--text:#171717;--text-dim:#4d4d4d;--muted:#8f8f8f;--analog:#0070f3;--analog-soft:#f0f7ff;
+--font-body:'Geist','Noto Sans KR',system-ui,sans-serif;--font-mono:'Geist Mono','Noto Sans KR',SFMono-Regular,monospace}
+.doc-kicker{text-transform:none;letter-spacing:.02em}
+.diagram-panel,.cal-card,.spec-strip,.result-table,.spec-table,.hero-visual{border-color:transparent!important;box-shadow:0 0 0 1px rgba(0,0,0,.08);border-radius:12px}
+.badge{border-radius:100px}
+@media(max-width:560px){.spec-table{display:block;max-width:100%;overflow-x:auto}}
+.hero-visual.real{margin:24px 0 0;padding:0;overflow:hidden;background:#000}
+.hero-visual.real::before{display:none}
+.hero-visual.real img{display:block;width:100%;height:auto}
+.hero-visual.real figcaption,.fig figcaption{background:#fff;padding:10px 14px;font-family:var(--font-mono);font-size:.72rem;color:var(--muted);border-top:1px solid #ebebeb}
+.fig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.fig{margin:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.fig-single{max-width:620px}
+.fig img{display:block;width:100%;height:auto}
+@media(max-width:640px){.fig-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -259,34 +288,7 @@
       <span class="badge caution"><span class="dot"></span>Silicon Measurement Incomplete</span>
     </div>
 
-    <!-- TODO: 실제 Cadence Virtuoso 스키매틱/레이아웃 캡처로 교체.
-         교체 방법: 이 <div class="hero-visual"> 안의 <svg>...</svg> 전체를
-         <img src="실제파일경로" alt="10-bit SAR ADC schematic"> 한 줄로 바꾸면 됨.
-         placeholder-caption 문단도 함께 지울 것. -->
-    <div class="hero-visual">
-      <svg viewBox="0 0 920 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic placeholder">
-        <g opacity=".55">
-          <rect x="40" y="30" width="54" height="30" rx="2" fill="var(--analog-soft)" stroke="var(--analog)" stroke-width="1"/>
-          <rect x="104" y="30" width="34" height="30" rx="2" fill="var(--analog-soft)" stroke="var(--analog)" stroke-width="1"/>
-          <rect x="148" y="30" width="70" height="30" rx="2" fill="var(--digital-soft)" stroke="var(--digital)" stroke-width="1"/>
-          <rect x="228" y="30" width="30" height="30" rx="2" fill="var(--digital-soft)" stroke="var(--digital)" stroke-width="1"/>
-          <rect x="40" y="76" width="30" height="30" rx="2" fill="var(--power-soft)" stroke="var(--power)" stroke-width="1"/>
-          <rect x="78" y="76" width="60" height="30" rx="2" fill="var(--analog-soft)" stroke="var(--analog)" stroke-width="1"/>
-          <rect x="148" y="76" width="34" height="30" rx="2" fill="var(--digital-soft)" stroke="var(--digital)" stroke-width="1"/>
-          <rect x="192" y="76" width="66" height="30" rx="2" fill="var(--power-soft)" stroke="var(--power)" stroke-width="1"/>
-          <rect x="40" y="122" width="80" height="30" rx="2" fill="var(--digital-soft)" stroke="var(--digital)" stroke-width="1"/>
-          <rect x="130" y="122" width="30" height="30" rx="2" fill="var(--analog-soft)" stroke="var(--analog)" stroke-width="1"/>
-          <rect x="170" y="122" width="52" height="30" rx="2" fill="var(--analog-soft)" stroke="var(--analog)" stroke-width="1"/>
-
-          <path d="M760,30 H900 M760,50 H900 M760,70 H900 M760,90 H900 M760,110 H900 M760,130 H900" stroke="var(--border)" stroke-width="1"/>
-          <path d="M700,20 V160 M720,20 V160 M740,20 V160" stroke="var(--border)" stroke-width="1"/>
-
-          <path d="M94,45 H104 M138,45 H148 M218,45 H228 M70,91 H78 M138,91 H148 M182,91 H192 M120,137 H130 M160,137 H170" stroke="var(--muted)" stroke-width="1"/>
-        </g>
-        <text x="460" y="140" font-family="var(--font-mono)" font-size="34" font-weight="700" fill="var(--muted)" opacity=".35" text-anchor="middle" transform="rotate(-8 460 140)">PLACEHOLDER</text>
-      </svg>
-      <p class="placeholder-caption"><span class="dot"></span>실제 Cadence Virtuoso 스키매틱/레이아웃 캡처로 교체 예정 — 지금은 임시 목업</p>
-    </div>
+    <figure class="hero-visual real"><img src="images/sar-layout.webp" width="1200" height="371" alt="10-bit SAR ADC full-custom layout"><figcaption>전체 레이아웃 (왼쪽 프로토타입, 오른쪽 수정본: S/H·CDAC·Comparator·SAR Logic·Calibration Logic)</figcaption></figure>
   </header>
 
   <main>
@@ -414,6 +416,11 @@
         <div id="wavedrom-adc"></div>
         <p class="diagram-caption">CONV → SAMPLE(track/hold) → 10× async bit decision → EOC</p>
       </div>
+    </section>
+
+    <section>
+      <p class="section-head">Spectrum &amp; Performance</p>
+      <figure class="fig fig-single"><img src="images/sar-perf-vs-freq.webp" alt="SAR ADC output spectrum and SNDR, SNR, SFDR, THD vs input frequency"><figcaption>위: 출력 스펙트럼 (입력 1 MHz) · 아래: 입력 주파수별 SNDR·SNR·SFDR·THD</figcaption></figure>
     </section>
 
     <section>
